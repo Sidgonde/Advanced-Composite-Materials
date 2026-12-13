@@ -13,7 +13,12 @@
   ],
 
   "founder": [
-    { "initial": "NS", "image": "./assets/images/PI_profile.jpg", "name": "Dr. Nagappa Siddgonde", "role": "Assistant Professor, Dept. of AE IIT Madras", "bio": "Dr.Siddgonde leads the ACMS Laboratory at IIT Madras. His research focuses on advanced and sustainable composite materials, manufacturing, experimental mechanics, and multiscale materials modelling, aiming to bridge microstructural characteristics, material behaviour, and structural performance for next-generation aerospace and defence applications.", "cv": ""
+    { "initial": "NS", "image": "./assets/images/PI_profile.jpg", "name": "Dr. Nagappa Siddgonde", "role": "Assistant Professor, Dept. of AE IIT Madras", "bio": "Dr.Siddgonde leads the ACMS Laboratory at IIT Madras. His research focuses on advanced and sustainable composite materials, manufacturing, experimental mechanics, and multiscale materials modelling, aiming to bridge microstructural characteristics, material behaviour, and structural performance for next-generation aerospace and defence applications.", "cv": "",
+      "profiles": {
+        "researchgate": "https://www.researchgate.net/profile/Nagappa-Siddgonde",
+        "g_scholar": "https://scholar.google.com/citations?user=iaasYOwAAAAJ&hl=en",
+        "linkedin": "https://www.linkedin.com/in/nagappa-siddgonde-phd-442442a2/"
+      }
     }
   ],
 

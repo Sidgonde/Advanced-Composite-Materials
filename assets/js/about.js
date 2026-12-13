@@ -2,6 +2,25 @@
 // journals table, memberships, awards (data/about.json).
 import { esc, fetchJSON, assetUrl } from "./utils.js";
 import { createCard } from "../../components/card.js";
+import { icon } from "./icons.js";
+
+// Profile links shown under "Get Connect". Empty or missing links are skipped.
+const PROFILE_LINKS = [
+  { key: "researchgate", label: "ResearchGate",   iconHTML: `<span class="profile-researchgate-icon" aria-hidden="true"></span>` },
+  { key: "g_scholar",    label: "Google Scholar", iconHTML: icon("google-scholar", { size: 18 }) },
+  { key: "linkedin",     label: "LinkedIn",       iconHTML: icon("linkedin", { size: 17 }) },
+];
+
+function profileLinks(profiles = {}) {
+  const links = PROFILE_LINKS
+    .filter(p => profiles[p.key] && profiles[p.key] !== "#")
+    .map(p => `
+      <a class="profile-link profile-link--${p.key}" href="${esc(profiles[p.key])}" target="_blank" rel="noopener" aria-label="${p.label}" title="${p.label}">
+        ${p.iconHTML}
+      </a>`)
+    .join("");
+  return links ? `<div class="founder-profiles">${links}</div>` : "";
+}
 
 function institutionLogo(item, altName) {
   return item.logo
@@ -49,6 +68,7 @@ fetchJSON("about.json")
               ? `<a class="d-block founder-btn" href="${esc(assetUrl(t.cv))}" target="_blank" rel="noopener">View CV</a>`
               : `<button class="d-block founder-btn" disabled>View CV</button>`}
             <a class="d-block founder-btn founder-btn1 highlight" href="${t.connect || "./contact.html"}"${/^https?:/.test(t.connect || "") ? ' target="_blank" rel="noopener"' : ""}>Get Connect</a>
+            ${profileLinks(t.profiles)}
           </div>
         </div>`)
       .join("");

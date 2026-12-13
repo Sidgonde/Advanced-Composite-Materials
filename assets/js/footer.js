@@ -41,6 +41,16 @@ export async function renderFooter() {
     mapLink.href = data.map.link;
     mapLink.querySelector(".map-image").src = assetUrl(data.map.image);
 
+    const qr = data.qr;
+    const qrLink = footer.querySelector(".footer-qr");
+    if (qrLink && qr && qr.image) {
+      qrLink.href = qr.url || "./index.html";
+      qrLink.querySelector(".footer-qr-image").src = assetUrl(qr.image);
+      qrLink.querySelector(".footer-qr-label").textContent = qr.label || "Scan to visit our website";
+      qrLink.querySelector(".footer-qr-url").textContent = (qr.url || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
+      qrLink.hidden = false;
+    }
+
     footer.querySelector(".footer-institute-logo").src = assetUrl(data.instituteLogo);
     footer.querySelector(".footer-lab-logo").src = assetUrl(data.labLogo);
 

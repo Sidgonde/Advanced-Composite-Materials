@@ -1,5 +1,5 @@
 // Facilities page: stats, category filter, equipment cards, info cards, booking note.
-import { fetchJSON } from "./utils.js";
+import { fetchJSON, esc, filled } from "./utils.js";
 import { icon, hasIcon } from "./icons.js";
 
 const CATEGORY_CLASS_MAP = {
@@ -21,6 +21,8 @@ document.addEventListener("DOMContentLoaded", () => {
       renderEquipment(data.equipment);
       renderBookingNote(data.bookingNote);
       renderInfoCards(data.info);
+      renderBookingButton(data.bookingButton, data.resourceLinks);
+      renderResourceLinks(data.resourceLinks);
     })
     .catch((err) => console.error("Facilities load error:", err));
 });
@@ -37,6 +39,42 @@ function renderBookingNote(note) {
     el.innerHTML = note;
     el.hidden = false;
   }
+}
+
+// "Book a Slot" button: uses the resource link with id "slot-booking".
+function renderBookingButton(button = {}, links = []) {
+  const btn = document.getElementById("facBookBtn");
+  const booking = links.find(l => l.id === "slot-booking");
+  if (!btn || !booking || !filled(booking.url)) return;
+
+  btn.href = booking.url;
+  btn.innerHTML = `${icon("calendar-clock", { size: 18 })}<span>${esc(button.label || "Book a Slot")}</span>${icon("arrow-up-right", { size: 16 })}`;
+  btn.hidden = false;
+}
+
+// Booking & Resources links under the info cards. A link with an empty url
+// shows as "Link coming soon" until it is filled in.
+function renderResourceLinks(links) {
+  const block = document.getElementById("facLinksBlock");
+  const grid = document.getElementById("facLinks");
+  if (!block || !grid || !Array.isArray(links) || !links.length) return;
+
+  grid.innerHTML = links.map(link => {
+    const hasUrl = filled(link.url);
+    const inner = `
+      <span class="fac-link-icon">${icon(hasIcon(link.icon) ? link.icon : "link", { size: 20 })}</span>
+      <span class="fac-link-text">
+        <strong>${esc(link.label)}</strong>
+        <small>${esc(hasUrl ? link.description || "" : "Link coming soon")}</small>
+      </span>
+      ${hasUrl ? `<span class="fac-link-arrow">${icon("arrow-up-right", { size: 18 })}</span>` : ""}`;
+
+    return hasUrl
+      ? `<a class="fac-link-card" href="${esc(link.url)}" target="_blank" rel="noopener">${inner}</a>`
+      : `<div class="fac-link-card is-pending" aria-disabled="true">${inner}</div>`;
+  }).join("");
+
+  block.hidden = false;
 }
 
 function renderStats(stats) {

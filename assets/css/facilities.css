@@ -265,6 +265,129 @@
 
 .fac-booking-note a:hover { text-decoration: underline; }
 
+.fac-book-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.fac-book-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  background: #009688;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(0, 150, 136, 0.3);
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fac-book-btn[hidden] { display: none; }
+
+.fac-book-btn:hover,
+.fac-book-btn:focus-visible {
+  background: #00796b;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0, 150, 136, 0.4);
+}
+
+.fac-links {
+  margin-top: 48px;
+}
+
+.fac-links[hidden] { display: none; }
+
+.fac-links-title {
+  margin: 0 0 20px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.fac-links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 18px;
+}
+
+.fac-link-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #1e293b;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+a.fac-link-card:hover,
+a.fac-link-card:focus-visible {
+  border-color: #009688;
+  color: #1e293b;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(0, 150, 136, 0.15);
+}
+
+.fac-link-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #e0f2f1;
+  color: #009688;
+}
+
+.fac-link-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.fac-link-text strong {
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.fac-link-text small {
+  margin-top: 2px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.fac-link-arrow {
+  margin-left: auto;
+  color: #94a3b8;
+  transition: color 0.25s ease;
+}
+
+a.fac-link-card:hover .fac-link-arrow { color: #009688; }
+
+.fac-link-card.is-pending {
+  border-style: dashed;
+  box-shadow: none;
+  cursor: default;
+}
+
+.fac-link-card.is-pending .fac-link-icon {
+  background: #f1f5f9;
+  color: #94a3b8;
+}
+
+.fac-link-card.is-pending small { font-style: italic; }
+
 .fac-empty {
   text-align: center;
   padding: 80px 20px;

@@ -23,6 +23,11 @@
     "link": "https://maps.app.goo.gl/qL6bqHgAin2XqP4N6",
     "image": "./assets/images/map-preview.png"
   },
+  "qr": {
+    "label": "Scan to visit our website",
+    "url": "https://sidgonde.github.io/Advanced-Composite-Materials/",
+    "image": "./assets/images/lab-website-qr.svg"
+  },
   "instituteLogo": "./assets/images/IIT_Madras_Logo.svg.png",
   "labLogo": "./assets/images/brand_logo_1.png",
   "copyright": "Advanced Composite Materials and Structures Lab (ACMS Lab). All rights reserved."

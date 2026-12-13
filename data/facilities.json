@@ -13,6 +13,39 @@
 
   "bookingNote": "For instrument-related queries or to book any machine, contact <a href=\"mailto:facilities@acm.iitm.ac.in\">facilities@acm.iitm.ac.in</a>.",
 
+  "bookingButton": { "label": "Book a Slot" },
+
+  "resourceLinks": [
+    {
+      "id": "slot-booking",
+      "label": "Slot Booking Link",
+      "description": "Book your preferred time slot",
+      "icon": "calendar-clock",
+      "url": "https://ers.iitm.ac.in/webroot/"
+    },
+    {
+      "id": "safety-guidelines",
+      "label": "Safety Guidelines",
+      "description": "Lab safety rules and SOPs",
+      "icon": "shield-check",
+      "url": "https://drive.google.com/"
+    },
+    {
+      "id": "booking-charges",
+      "label": "Facility Booking Charges",
+      "description": "Charges for internal and external users",
+      "icon": "coins",
+      "url": "https://drive.google.com/"
+    },
+    {
+      "id": "training-support",
+      "label": "Training & Support",
+      "description": "Training schedules and support documents",
+      "icon": "id-card",
+      "url": "https://drive.google.com/"
+    }
+  ],
+
   "equipment": [
     {
       "name": "Universal Testing Machine",
