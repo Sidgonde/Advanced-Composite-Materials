@@ -120,18 +120,18 @@
       "socials": { "linkedin": "#", "g_scholar": "https://scholar.google.com/citations?user=JvIGv_cAAAAJ&hl=en", "email": "mailto:anup@aero.iitkgp.ac.in" }
     },
     {
-      "name": "Prof. M R Sunny",
-      "role": "Indian Institute of Technology Kharagpur",
-      "image": "https://ui-avatars.com/api/?name=Mohemmad+Sunny&background=0d3b5e&color=ffffff&size=200&bold=true",
-      "description": "Short description of the collaboration.",
-      "socials": { "linkedin": "#", "g_scholar": "#", "email": "mailto:sunny@aero.iitkgp.ac.in" }
-    },
-    {
       "name": "Prof. Dipa Roy",
       "role": "The University of Edinburgh, Scotland UK",
-      "image": "https://ui-avatars.com/api/?name=Dipa+Roy&&background=0d3b5e&color=ffffff&size=200&bold=true",
-      "description": "Short description of the collaboration.",
+      "image": "https://ui-avatars.com/api/?name=Dipa+Roy&background=0d3b5e&color=ffffff&size=200&bold=true",
+      "description": "Ploymer composite materials.",
       "socials": { "linkedin": "#", "g_scholar": "#", "email": "mailto:Dipa.Roy@ed.ac.uk" }
+    },
+    {
+      "name": "Dr. A Selvam",
+      "role": "Spectra Pattern Composites Pvt Ltd",
+      "image": "https://ui-avatars.com/api/?name=A+Selvam&background=0d3b5e&color=ffffff&size=200&bold=true",
+      "description": "Short description of the collaboration.",
+      "socials": { "linkedin": "#", "g_scholar": "#", "email": "mailto:selvamfrp@gmail.com" }
     }
   ],
   "Stats": [
